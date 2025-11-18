@@ -1,20 +1,18 @@
 import express from "express";
-import mongoose from "mongoose";
-import { PORT, MONGO_URI } from "./config.js";
+import cors from "cors";
+import { PORT } from "./config.js";
+import { connectDB } from "./lib/db.js";
 
 const app = express();
+//middleware
+app.use(cors());
+app.use(express.json());
 
 app.get("/", (req, res) => {
-  return res.status(200).send("This is the server");
+  return res.status(200).send({ msg: "This is the server" });
 });
 
-mongoose
-  .connect(MONGO_URI)
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`Server running at port ${PORT}`);
-    });
-  })
-  .catch((error) => {
-    console.error("error while connecting to db: ", error);
-  });
+app.listen(PORT, () => {
+  connectDB();
+  console.log(`Server running at port ${PORT}`);
+});
