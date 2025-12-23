@@ -1,7 +1,7 @@
 import React from "react";
 
 const Navbar = () => {
-  return <div>Navbar</div>;
+  return <div className="bg-primary-200">Navbar</div>;
 };
 
 export default Navbar;
